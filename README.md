@@ -1,0 +1,9 @@
+# GitHub Profile Explorer
+
+I built this project after completing my frontend certification. Every developer I know regularly checks out other people's GitHub profiles, and I wanted to make that process faster. Instead of clicking through multiple tabs on GitHub, this app gives you everything you need at a glance in a single clean card.
+
+**What it does:** You type any GitHub username into the search bar, and within seconds you can see their profile picture, name, bio, how many followers they have, how many repositories they have created, where they are located, and their top 8 repositories sorted by stars. Each repository card shows the star count, description, programming language with a color indicator, and fork count.
+
+**How it works:** The app makes two parallel requests to the GitHub API using Promise.all so the profile information and repository data load at the same time, which makes everything faster than loading them one after another. While the data is being fetched, a loading spinner appears so you know something is happening. If the user does not exist, you see a user not found message. If the network fails, you get a connection error. If the input is empty, nothing happens until you type something. The interface never breaks silently.
+
+**What I used to build it:** I used React with Vite as the build tool. The useState hook manages the form input and all the data states. Async and await handle the API calls. Conditional rendering shows the right content depending on whether the data is loading, has loaded successfully, or something went wrong. All the styling is pure CSS with a responsive grid layout that rearranges itself on mobile devices, fade-in animations that make the cards appear one after another with a smooth staggered effect, and hover effects on the repository cards. I did not use any UI libraries.
